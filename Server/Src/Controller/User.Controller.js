@@ -1,6 +1,6 @@
 const User = require("../models/User.js");
 const Monitor = require("../models/Monitor.js");
-const Check = require("../models/Check.js");
+const Check = require('../models/Check.js')
 const Incident = require("../models/Incident.js");
 const StatusPage = require("../models/StatusPage.js");
 const ApiError = require("../Utills/ApiError.Util.js");
