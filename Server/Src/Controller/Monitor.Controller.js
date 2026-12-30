@@ -1,13 +1,16 @@
 const mongoose = require("mongoose");
 const Monitor = require("../models/Monitor.js");
-const Check = require("../models/Check.js");
+const Check = require("../models/Checkmo.js");
 const Incident = require("../models/Incident.js");
 const StatusPage = require("../models/StatusPage.js");
 const ApiError = require("../Utills/ApiError.Util.js");
 const ApiResponse = require("../Utills/ApiResponse.Util.js");
 const asyncHandler = require("../Utills/AsyncHandle.Util.js");
 const { validateMonitorUrl } = require("../Utills/ssrfGuard.Util.js");
-const { probeUrl, executeMonitorCheck } = require("../Services/ping.Service.js");
+const {
+  probeUrl,
+  executeMonitorCheck,
+} = require("../Services/ping.Service.js");
 
 function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -179,7 +182,9 @@ exports.getMonitors = asyncHandler(async (req, res) => {
       });
     }
     if (fleetTotal24 > 0) {
-      summary.uptime24h = Number(((fleetPassed24 / fleetTotal24) * 100).toFixed(2));
+      summary.uptime24h = Number(
+        ((fleetPassed24 / fleetTotal24) * 100).toFixed(2),
+      );
     }
 
     let fleetTotal30 = 0;
@@ -189,11 +194,13 @@ exports.getMonitors = asyncHandler(async (req, res) => {
       fleetPassed30 += row.passed;
       uptime30dByMonitor.set(
         String(row._id),
-        Number(((row.passed / row.total) * 100).toFixed(2))
+        Number(((row.passed / row.total) * 100).toFixed(2)),
       );
     }
     if (fleetTotal30 > 0) {
-      summary.uptime30d = Number(((fleetPassed30 / fleetTotal30) * 100).toFixed(2));
+      summary.uptime30d = Number(
+        ((fleetPassed30 / fleetTotal30) * 100).toFixed(2),
+      );
     }
 
     for (const row of recentRaw) {
@@ -212,7 +219,9 @@ exports.getMonitors = asyncHandler(async (req, res) => {
   }
 
   if (tag && typeof tag === "string" && tag !== "all") {
-    filtered = filtered.filter((m) => Array.isArray(m.tags) && m.tags.includes(tag));
+    filtered = filtered.filter(
+      (m) => Array.isArray(m.tags) && m.tags.includes(tag),
+    );
   }
 
   if (search && typeof search === "string" && search.trim()) {
@@ -227,7 +236,9 @@ exports.getMonitors = asyncHandler(async (req, res) => {
       ...m,
       uptime24h: stats24 ? stats24.uptime24h : null,
       avgResponseMs24h: stats24 ? stats24.avgResponseMs24h : null,
-      uptime30d: uptime30dByMonitor.has(idStr) ? uptime30dByMonitor.get(idStr) : null,
+      uptime30d: uptime30dByMonitor.has(idStr)
+        ? uptime30dByMonitor.get(idStr)
+        : null,
       recentChecks: recentChecksByMonitor.get(idStr) || [],
     };
   });
@@ -236,7 +247,7 @@ exports.getMonitors = asyncHandler(async (req, res) => {
     new ApiResponse(200, "Monitors fetched successfully", {
       monitors: enriched,
       summary,
-    })
+    }),
   );
 });
 
@@ -313,7 +324,7 @@ exports.getMonitorById = asyncHandler(async (req, res) => {
       },
       recentChecks,
       recentIncidents,
-    })
+    }),
   );
 });
 
@@ -331,7 +342,7 @@ exports.updateMonitor = asyncHandler(async (req, res) => {
   const monitor = await Monitor.findOneAndUpdate(
     { _id: id, user: req.user.userId },
     { $set: req.body },
-    { new: true, runValidators: true }
+    { new: true, runValidators: true },
   );
 
   if (!monitor) {
@@ -353,7 +364,7 @@ exports.pauseMonitor = asyncHandler(async (req, res) => {
   const monitor = await Monitor.findOneAndUpdate(
     { _id: id, user: req.user.userId },
     { $set: { isPaused: true } },
-    { new: true }
+    { new: true },
   );
 
   if (!monitor) {
@@ -382,7 +393,7 @@ exports.resumeMonitor = asyncHandler(async (req, res) => {
         nextCheckAt: new Date(),
       },
     },
-    { new: true }
+    { new: true },
   );
 
   if (!monitor) {
@@ -472,7 +483,7 @@ exports.deleteMonitor = asyncHandler(async (req, res) => {
     Incident.deleteMany({ monitor: id, user: req.user.userId }),
     StatusPage.updateMany(
       { user: req.user.userId },
-      { $pull: { monitors: monitor._id } }
+      { $pull: { monitors: monitor._id } },
     ),
   ]);
 

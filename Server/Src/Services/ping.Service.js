@@ -1,4 +1,4 @@
-const Check = require("../models/Check.js");
+const Check = require("../models/Checkmo.js");
 const Incident = require("../models/Incident.js");
 const Monitor = require("../models/Monitor.js");
 const User = require("../models/User.js");
@@ -67,7 +67,8 @@ async function probeUrl(config, options = {}) {
   const method = config.method || "GET";
   const timeoutMs = config.timeoutMs || 10000;
   const expectedStatusCodes =
-    Array.isArray(config.expectedStatusCodes) && config.expectedStatusCodes.length > 0
+    Array.isArray(config.expectedStatusCodes) &&
+    config.expectedStatusCodes.length > 0
       ? config.expectedStatusCodes
       : [200];
   const keyword = config.keyword || null;
@@ -94,9 +95,16 @@ async function probeUrl(config, options = {}) {
       const isRedirect = REDIRECT_STATUSES.has(response.status);
       const location = response.headers?.get?.("location");
 
-      if (isRedirect && location && !expectedStatusCodes.includes(response.status)) {
+      if (
+        isRedirect &&
+        location &&
+        !expectedStatusCodes.includes(response.status)
+      ) {
         if (hop === MAX_REDIRECTS) {
-          const responseMs = Math.max(1, Math.round(performance.now() - startedAt));
+          const responseMs = Math.max(
+            1,
+            Math.round(performance.now() - startedAt),
+          );
           return {
             ok: false,
             statusCode: response.status,
@@ -270,7 +278,9 @@ async function executeMonitorCheck(monitor, deps = {}) {
     }
   }
 
-  const nextCheckAt = new Date(now.getTime() + (monitor.intervalSec || 300) * 1000);
+  const nextCheckAt = new Date(
+    now.getTime() + (monitor.intervalSec || 300) * 1000,
+  );
 
   const updatedMonitor = await MonitorModel.findByIdAndUpdate(
     monitor._id,
@@ -286,7 +296,7 @@ async function executeMonitorCheck(monitor, deps = {}) {
         nextCheckAt,
       },
     },
-    { new: true }
+    { new: true },
   );
 
   return {

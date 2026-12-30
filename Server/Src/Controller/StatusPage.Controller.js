@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 const StatusPage = require("../models/StatusPage.js");
 const Monitor = require("../models/Monitor.js");
-const Check = require("../models/Check.js");
+const Check = require("../models/Checkmo.js");
 const Incident = require("../models/Incident.js");
 const ApiError = require("../Utills/ApiError.Util.js");
 const ApiResponse = require("../Utills/ApiResponse.Util.js");
@@ -24,7 +24,7 @@ async function assertMonitorsOwnedByUser(monitorIds, userId) {
   if (ownedCount !== monitorIds.length) {
     throw new ApiError(
       400,
-      "One or more selected monitors do not belong to your workspace."
+      "One or more selected monitors do not belong to your workspace.",
     );
   }
 }
@@ -34,13 +34,18 @@ async function assertMonitorsOwnedByUser(monitorIds, userId) {
  */
 exports.getStatusPages = asyncHandler(async (req, res) => {
   const statusPages = await StatusPage.find({ user: req.user.userId })
-    .populate("monitors", "name url status isPaused lastResponseMs lastCheckedAt")
+    .populate(
+      "monitors",
+      "name url status isPaused lastResponseMs lastCheckedAt",
+    )
     .sort({ createdAt: -1 })
     .lean();
 
   return res
     .status(200)
-    .json(new ApiResponse(200, "Status pages fetched successfully", statusPages));
+    .json(
+      new ApiResponse(200, "Status pages fetched successfully", statusPages),
+    );
 });
 
 /**
@@ -54,7 +59,10 @@ exports.getStatusPageById = asyncHandler(async (req, res) => {
     _id: id,
     user: req.user.userId,
   })
-    .populate("monitors", "name url status isPaused lastResponseMs lastCheckedAt")
+    .populate(
+      "monitors",
+      "name url status isPaused lastResponseMs lastCheckedAt",
+    )
     .lean();
 
   if (!page) {
@@ -97,7 +105,7 @@ exports.updateStatusPage = asyncHandler(async (req, res) => {
   const page = await StatusPage.findOneAndUpdate(
     { _id: id, user: req.user.userId },
     { $set: req.body },
-    { new: true, runValidators: true }
+    { new: true, runValidators: true },
   );
 
   if (!page) {
@@ -140,7 +148,10 @@ exports.getPublicStatusPage = asyncHandler(async (req, res) => {
     .toLowerCase();
 
   const page = await StatusPage.findOne({ slug, isPublic: true })
-    .populate("monitors", "name url status isPaused lastResponseMs lastCheckedAt")
+    .populate(
+      "monitors",
+      "name url status isPaused lastResponseMs lastCheckedAt",
+    )
     .lean();
 
   if (!page) {
@@ -201,7 +212,9 @@ exports.getPublicStatusPage = asyncHandler(async (req, res) => {
     const list = checksByMonitor.get(String(m._id)) || [];
     const passed = list.filter((c) => c.ok).length;
     const uptime24h =
-      list.length > 0 ? Number(((passed / list.length) * 100).toFixed(2)) : null;
+      list.length > 0
+        ? Number(((passed / list.length) * 100).toFixed(2))
+        : null;
 
     return {
       id: m._id,
@@ -234,6 +247,6 @@ exports.getPublicStatusPage = asyncHandler(async (req, res) => {
       monitors: publicMonitors,
       recentIncidents,
       updatedAt: page.updatedAt,
-    })
+    }),
   );
 });

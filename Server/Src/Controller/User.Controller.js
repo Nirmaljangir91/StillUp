@@ -1,6 +1,6 @@
 const User = require("../models/User.js");
 const Monitor = require("../models/Monitor.js");
-const Check = require('../models/Check.js')
+const Check = require("../models/Checkmo.js");
 const Incident = require("../models/Incident.js");
 const StatusPage = require("../models/StatusPage.js");
 const ApiError = require("../Utills/ApiError.Util.js");
@@ -137,7 +137,9 @@ exports.logout = asyncHandler(async (req, res) => {
     maxAge: undefined,
   });
 
-  return res.status(200).json(new ApiResponse(200, "User logged out successfully"));
+  return res
+    .status(200)
+    .json(new ApiResponse(200, "User logged out successfully"));
 });
 
 // Get current user me
@@ -147,7 +149,13 @@ exports.me = asyncHandler(async (req, res) => {
 
   return res
     .status(200)
-    .json(new ApiResponse(200, "User retrieved successfully", formatUserPayload(user)));
+    .json(
+      new ApiResponse(
+        200,
+        "User retrieved successfully",
+        formatUserPayload(user),
+      ),
+    );
 });
 
 // Update current user profile
@@ -156,7 +164,8 @@ exports.updateMe = asyncHandler(async (req, res) => {
   if (req.body.name !== undefined) updates.name = req.body.name;
   if (req.body.avatar !== undefined) updates.avatar = req.body.avatar;
   if (req.body.timezone !== undefined) updates.timezone = req.body.timezone;
-  if (req.body.dateFormat !== undefined) updates.dateFormat = req.body.dateFormat;
+  if (req.body.dateFormat !== undefined)
+    updates.dateFormat = req.body.dateFormat;
   if (req.body.language !== undefined) updates.language = req.body.language;
 
   const user = await User.findByIdAndUpdate(
@@ -167,9 +176,15 @@ exports.updateMe = asyncHandler(async (req, res) => {
 
   if (!user) throw new ApiError(404, "User not found");
 
-  return res.status(200).json(
-    new ApiResponse(200, "Profile updated successfully", formatUserPayload(user)),
-  );
+  return res
+    .status(200)
+    .json(
+      new ApiResponse(
+        200,
+        "Profile updated successfully",
+        formatUserPayload(user),
+      ),
+    );
 });
 
 // Delete current user account and all owned monitoring data
