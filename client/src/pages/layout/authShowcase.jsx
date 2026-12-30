@@ -7,7 +7,7 @@ import {
   Zap,
 } from 'lucide-react';
 
-const AuthShowcase = () => {
+const authShowcase = () => {
   return (
     <aside className="relative min-h-[340px] md:min-h-full overflow-hidden bg-gradient-to-br from-[#5043ed] via-[#4938df] to-[#3828bd] p-5 sm:p-8 lg:p-10 text-white">
 
@@ -156,4 +156,4 @@ const AuthShowcase = () => {
   );
 };
 
-export default AuthShowcase;
+export default authShowcase;

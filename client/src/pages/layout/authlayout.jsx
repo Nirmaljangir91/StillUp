@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Activity, ShieldCheck, LockKeyhole } from "lucide-react";
-import AuthShowcase from "./authShowcase";
+import authShowcase from "./authShowcase"
 
 const AuthLayout = ({ mode, children }) => {
   const isLogin = mode === "login";
@@ -95,7 +95,7 @@ const AuthLayout = ({ mode, children }) => {
 
           {/* RIGHT SHOWCASE */}
           <div className="hidden md:block">
-  <AuthShowcase />
+  <authShowcase />
 </div>
         </div>
       </div>
