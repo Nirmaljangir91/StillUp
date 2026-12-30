@@ -18,12 +18,24 @@ const { startPingWorker } = require("./Src/Workers/ping.Worker");
 
 const app = express();
 
+// Connect to Database (ensures DB connects on Vercel serverless functions)
+Dbconfigration().catch((err) =>
+  console.error("DB connection error:", err.message),
+);
+
 // Middlewares
 app.use(helmet());
 app.use(compression());
+
+const allowedOrigins = [
+  "http://localhost:3000",
+  "http://localhost:5173",
+  process.env.FRONTEND_URL, // Add this in Vercel Environment Variables after deploying client
+].filter(Boolean);
+
 app.use(
   cors({
-    origin: ["http://localhost:3000", "http://localhost:5173"],
+    origin: allowedOrigins,
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
@@ -48,21 +60,14 @@ app.use("/api/public", publicStatusRoutes);
 app.use(notfoundMiddleware);
 app.use(errorHandlerMiddleware);
 
-// Start server after database connection
-const startServer = async () => {
-  try {
-    await Dbconfigration();
+// Only run app.listen() and the background worker locally (NOT on Vercel)
+if (process.env.NODE_ENV !== "production" && !process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+    startPingWorker();
+  });
+}
 
-    const PORT = process.env.PORT || 5000;
-
-    app.listen(PORT, () => {
-      console.log(`Server is running on port ${PORT}`);
-      startPingWorker();
-    });
-  } catch (error) {
-    console.error("Server startup failed:", error.message);
-    process.exit(1);
-  }
-};
-
-startServer();
+// Export the app for Vercel
+module.exports = app;
