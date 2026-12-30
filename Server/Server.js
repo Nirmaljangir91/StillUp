@@ -19,9 +19,7 @@ const { startPingWorker } = require("./Src/Workers/ping.Worker");
 const app = express();
 
 // Connect to Database (ensures DB connects on Vercel serverless functions)
-Dbconfigration().catch((err) =>
-  console.error("DB connection error:", err.message),
-);
+Dbconfigration()
 
 // Middlewares
 app.use(helmet());
