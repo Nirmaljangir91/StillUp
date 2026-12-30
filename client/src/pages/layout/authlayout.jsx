@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Activity, ShieldCheck, LockKeyhole } from "lucide-react";
-import authShowcase from "./authShowcase"
+import authShowcase from "./authShowcase.jsx"
 
 const AuthLayout = ({ mode, children }) => {
   const isLogin = mode === "login";
