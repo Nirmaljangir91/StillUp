@@ -45,7 +45,7 @@ describe("SSRF Guard", () => {
       /embedded credentials/i
     );
     await assert.rejects(
-      () => validateMonitorUrl("http://localhost:5000/api"),
+      () => validateMonitorUrl("https://ping-watch-server.vercel.app//api"),
       /not allowed/i
     );
     await assert.rejects(

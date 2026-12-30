@@ -127,7 +127,7 @@ npm run dev
 
 # client (new terminal)
 cd client
-cp .env.example .env     # VITE_API_URL=http://localhost:5000/api
+cp .env.example .env     # VITE_API_URL=http://localhost:5000/api NOW Deployed https://ping-watch-server.vercel.app/
 npm install
 npm run dev
 ```
