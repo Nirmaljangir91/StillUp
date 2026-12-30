@@ -19,7 +19,7 @@ const HOP_BY_HOP_HEADERS = new Set([
 
 function buildRequestHeaders(headersList = []) {
   const headers = {
-    "User-Agent": "PingWatch-Monitor/1.0",
+    "User-Agent": "StillUp-Monitor/1.0",
   };
 
   for (const item of headersList) {

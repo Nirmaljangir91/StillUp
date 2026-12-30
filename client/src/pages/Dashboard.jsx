@@ -183,7 +183,7 @@ export default function Dashboard() {
 
   const handleExportIncidentsCsv = () => {
     exportRowsToCsv(
-      "pingwatch-incidents-7d.csv",
+      "stillup-incidents-7d.csv",
       ["Monitor", "URL", "Reason", "Started At", "Duration", "Status"],
       incidents.map((inc) => [
         inc.monitor?.name || "Deleted Monitor",
@@ -218,7 +218,7 @@ export default function Dashboard() {
             <p className="mt-1 text-sm text-slate-500">
               {lastUpdated
                 ? `Telemetric pulse updated ${formatRelativeTime(lastUpdated)}`
-                : "Connecting to PingWatch probe worker..."}
+                : "Connecting to StillUp probe worker..."}
             </p>
           </div>
 

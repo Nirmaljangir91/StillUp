@@ -207,7 +207,7 @@ const Register = () => {
 
         {/* Terms */}
         <p className="text-[11px] leading-5 text-slate-500">
-          By creating an account, you agree to PingWatch&apos;s Terms of Service and Privacy Policy.
+          By creating an account, you agree to StillUp&apos;s Terms of Service and Privacy Policy.
         </p>
 
         {/* Submit */}
@@ -216,7 +216,7 @@ const Register = () => {
           disabled={loading}
           className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#5145e9] to-[#5948e9] py-3.5 text-sm font-semibold text-white shadow-md shadow-violet-200 transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
         >
-          {loading ? 'Creating Account...' : 'Create PingWatch Account'}
+          {loading ? 'Creating Account...' : 'Create StillUp Account'}
 
           {!loading && <ArrowRight size={17} />}
         </button>

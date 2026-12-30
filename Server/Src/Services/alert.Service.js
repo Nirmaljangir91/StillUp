@@ -38,8 +38,8 @@ async function sendIncidentEmail({ to, monitor, incident, event }) {
 
   const isDown = event === "down";
   const subject = isDown
-    ? `[PingWatch] DOWN: ${monitor.name}`
-    : `[PingWatch] RESOLVED: ${monitor.name}`;
+    ? `[StillUp] DOWN: ${monitor.name}`
+    : `[StillUp] RESOLVED: ${monitor.name}`;
 
   const text = isDown
     ? `Monitor "${monitor.name}" (${monitor.url}) is DOWN.\nReason: ${incident.reason || "Unknown error"}\nStarted at: ${incident.startedAt.toISOString()}`

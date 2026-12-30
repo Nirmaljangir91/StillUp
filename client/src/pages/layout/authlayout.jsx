@@ -21,7 +21,7 @@ const AuthLayout = ({ mode, children }) => {
 
                 <div>
                   <h1 className="text-xl font-bold tracking-tight text-slate-900">
-                    PingWatch
+                    StillUp
                   </h1>
                   <span className="text-[10px] text-violet-600 font-semibold">
                     V3.4 OPS
@@ -44,7 +44,7 @@ const AuthLayout = ({ mode, children }) => {
               <p className="mt-2 text-sm leading-6 text-slate-500">
                 {isLogin
                   ? "Welcome back to your observability console and automated incident runbooks."
-                  : "Start monitoring your infrastructure and managing incidents with PingWatch."}
+                  : "Start monitoring your infrastructure and managing incidents with StillUp."}
               </p>
             </div>
 
@@ -78,7 +78,7 @@ const AuthLayout = ({ mode, children }) => {
 
             {/* FOOTER */}
             <div className="mt-8 flex flex-wrap items-center justify-between gap-3 text-[10px] text-slate-500">
-              <span>© 2026 PingWatch. All rights reserved.</span>
+              <span>© 2026 StillUp. All rights reserved.</span>
 
               <div className="flex items-center gap-4">
                 <span className="flex items-center gap-1">

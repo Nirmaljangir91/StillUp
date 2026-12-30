@@ -224,7 +224,7 @@ export default function MonitorsPage() {
 
   const handleExportFleet = () => {
     exportRowsToCsv(
-      "pingwatch-monitors-fleet.csv",
+      "stillup-monitors-fleet.csv",
       [
         "Name",
         "URL",

@@ -127,7 +127,7 @@ export default function IncidentsPage() {
 
   const handleExportCsv = () => {
     exportRowsToCsv(
-      `pingwatch-incidents-${daysFilter}d.csv`,
+      `stillup-incidents-${daysFilter}d.csv`,
       ["Monitor", "URL", "Root Cause", "Started At", "Resolved At", "Duration", "Status"],
       filtered.map((inc) => [
         inc.monitor?.name || "Monitor",
@@ -322,7 +322,7 @@ export default function IncidentsPage() {
                         Probing Node
                       </p>
                       <p className="mt-0.5 font-semibold text-slate-900">
-                        Primary PingWatch Worker
+                        Primary StillUp Worker
                       </p>
                     </div>
                     <div>

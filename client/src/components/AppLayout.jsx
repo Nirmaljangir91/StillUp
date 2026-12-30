@@ -108,7 +108,7 @@ export default function AppLayout({
                 <Radio size={18} />
               </div>
               <span className="text-base font-semibold tracking-tight text-white md:hidden lg:inline">
-                PingWatch
+                StillUp
               </span>
             </Link>
 
@@ -217,7 +217,7 @@ export default function AppLayout({
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#4F46E5]">
                 <Radio size={15} />
               </span>
-              <span className="text-sm font-semibold">PingWatch</span>
+              <span className="text-sm font-semibold">StillUp</span>
             </Link>
           </div>
           <Link

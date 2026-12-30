@@ -22,3 +22,150 @@ body::-webkit-scrollbar,
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Landing page subtle animations */
+@keyframes pw-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes pw-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pw-ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes pw-probe-sweep {
+  0% {
+    transform: scaleY(1);
+    filter: brightness(1);
+  }
+  45% {
+    transform: scaleY(1.22);
+    filter: brightness(1.18);
+  }
+  100% {
+    transform: scaleY(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes pw-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.pw-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: pw-marquee 26s linear infinite;
+}
+
+.pw-marquee-wrap:hover .pw-marquee-track {
+  animation-play-state: paused;
+}
+
+.pw-shimmer {
+  background: linear-gradient(
+    90deg,
+    #e2e8f0 25%,
+    #f1f5f9 50%,
+    #e2e8f0 75%
+  );
+  background-size: 200% 100%;
+  animation: pw-shimmer 1.25s ease-in-out infinite;
+}
+
+.pw-ping-ring {
+  animation: pw-ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.pw-bar-sweep {
+  animation: pw-probe-sweep 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pw-price-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.pw-price-pop {
+  animation: pw-price-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pw-dot-grid {
+  background-image: radial-gradient(rgba(79, 70, 229, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.pw-dot-grid-dark {
+  background-image: radial-gradient(rgba(129, 140, 248, 0.18) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Smooth accordion panel using CSS grid trick */
+.pw-accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pw-accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.pw-accordion-inner {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pw-marquee-track,
+  .pw-shimmer,
+  .pw-ping-ring,
+  .pw-bar-sweep,
+  .pw-price-pop {
+    animation: none !important;
+  }
+
+  .pw-accordion-content {
+    transition: none !important;
+  }
+}

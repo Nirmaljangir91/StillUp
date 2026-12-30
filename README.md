@@ -1,4 +1,4 @@
-# PingWatch
+# StillUp
 
 Uptime monitoring with public status pages. Add a URL, get an email when it goes down, and share a public status page with your customers.
 

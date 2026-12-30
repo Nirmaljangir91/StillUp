@@ -236,7 +236,7 @@ export default function SettingsPage() {
         <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              PingWatch / Workspace Settings
+              StillUp / Workspace Settings
             </p>
             <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
               Workspace Settings
@@ -681,7 +681,7 @@ export default function SettingsPage() {
                     </div>
                     <div className="flex items-center justify-between rounded-lg border border-slate-100 bg-[#F8FAFC] px-3.5 py-2.5 text-xs">
                       <span className="font-medium text-slate-800">
-                        Primary Node: PingWatch Worker
+                        Primary Node: StillUp Worker
                       </span>
                       <span className="font-semibold text-[#16A34A] tabular-nums">
                         {avgLatencyMs != null ? `${avgLatencyMs}ms avg` : "Active"}

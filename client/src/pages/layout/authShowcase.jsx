@@ -104,7 +104,7 @@ const AuthShowcase = () => {
             </div>
 
             <p className="text-xs italic leading-6 text-white/90">
-              "PingWatch caught a silent database connection pool leak in 3 minutes before our users noticed it."
+              "StillUp caught a silent database connection pool leak in 3 minutes before our users noticed it."
             </p>
 
             <div className="mt-4 flex items-center gap-3">

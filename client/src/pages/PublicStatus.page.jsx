@@ -117,7 +117,7 @@ export default function PublicStatusPage() {
               <Radio size={17} />
             </div>
             <span className="text-sm font-semibold text-slate-900">
-              PingWatch
+              StillUp
             </span>
           </div>
 
@@ -161,7 +161,7 @@ export default function PublicStatusPage() {
               to="/"
               className="mt-5 inline-flex h-9 items-center rounded-lg bg-[#4F46E5] px-4 text-xs font-medium text-white"
             >
-              Go to PingWatch
+              Go to StillUp
             </Link>
           </div>
         ) : (
@@ -171,7 +171,7 @@ export default function PublicStatusPage() {
               <div>
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#4F46E5]">
                   <ShieldCheck size={13} />
-                  Verified by PingWatch
+                  Verified by StillUp
                 </div>
                 <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">
                   {data.title}
@@ -400,7 +400,7 @@ export default function PublicStatusPage() {
 
             {/* Footer */}
             <footer className="border-t border-slate-200 pt-6 text-center text-xs text-slate-400">
-              Powered by PingWatch • Automated Uptime &amp; Incident Telemetry
+              Powered by StillUp • Automated Uptime &amp; Incident Telemetry
             </footer>
           </div>
         )}
